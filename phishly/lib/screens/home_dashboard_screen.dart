@@ -3,7 +3,10 @@ import '../services/auth_service.dart';
 import '../services/dashboard_service.dart';
 import '../themes/app_theme.dart';
 import '../widgets/dashboard_cards.dart';
+import 'email_detection_screen.dart';
 import 'login_screen.dart';
+import 'sms_detection_screen.dart';
+import 'url_detection_screen.dart';
 
 /// Modern Home Dashboard for Phishly displaying welcome header, profile icon,
 /// progress overview, phishing detection shortcut, legal awareness card,
@@ -18,149 +21,87 @@ class HomeDashboardScreen extends StatefulWidget {
 class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   final DashboardService _dashboardService = DashboardService.instance;
 
-  void _openQuickScanSheet() {
-    final inputController = TextEditingController();
-    String? resultText;
-    bool? isRisky;
+  Future<void> _openDetector(Widget screen) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => screen),
+    );
+    if (!mounted) return;
+    setState(() {});
+  }
 
+  void _openQuickScanSheet() {
     showModalBottomSheet<void>(
       context: context,
-      isScrollControlled: true,
       backgroundColor: AppTheme.surfaceWhite,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) {
-        return StatefulBuilder(
-          builder: (context, setSheetState) {
-            void runScan() {
-              final text = inputController.text.trim();
-              if (text.isEmpty) return;
-
-              final lower = text.toLowerCase();
-              final riskyKeywords = [
-                'http://',
-                '.xyz',
-                '.top',
-                '.click',
-                'urgent',
-                'verify',
-                'suspended',
-                'otp',
-                'password',
-                'bit.ly',
-              ];
-              final hits = riskyKeywords.where(lower.contains).toList();
-
-              _dashboardService.incrementScans();
-              setState(() {});
-
-              setSheetState(() {
-                isRisky = hits.isNotEmpty;
-                resultText = hits.isNotEmpty
-                    ? 'Suspicious signals detected (${hits.join(", ")}). Avoid clicking or sharing personal details.'
-                    : 'No obvious phishing keywords found. Always verify the sender before taking action.';
-              });
-            }
-
-            return Padding(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                16,
-                20,
-                MediaQuery.of(context).viewInsets.bottom + 24,
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppTheme.borderLight,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppTheme.borderLight,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Quick Phishing Check',
-                    style: TextStyle(
-                      color: AppTheme.deepBlue,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Paste a suspicious URL or SMS/email message below.',
-                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: inputController,
-                    maxLines: 3,
-                    decoration: const InputDecoration(
-                      hintText: 'e.g., http://verify-bank-login.xyz/signin',
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  ElevatedButton.icon(
-                    onPressed: runScan,
-                    icon: const Icon(Icons.radar_rounded),
-                    label: const Text('Analyze Now'),
-                  ),
-                  if (resultText != null) ...[
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: (isRisky ?? false) ? AppTheme.dangerBg : AppTheme.successBg,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: (isRisky ?? false)
-                              ? const Color(0xFFFECACA)
-                              : const Color(0xFFA7F3D0),
-                        ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            (isRisky ?? false)
-                                ? Icons.warning_amber_rounded
-                                : Icons.check_circle_outline_rounded,
-                            color: (isRisky ?? false)
-                                ? AppTheme.dangerRed
-                                : AppTheme.successGreen,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              resultText!,
-                              style: TextStyle(
-                                color: (isRisky ?? false)
-                                    ? AppTheme.dangerRed
-                                    : AppTheme.successGreen,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                                height: 1.35,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
+              const SizedBox(height: 16),
+              const Text(
+                'Choose Detection Tool',
+                style: TextStyle(
+                  color: AppTheme.deepBlue,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
-            );
-          },
+              const SizedBox(height: 6),
+              const Text(
+                'Select what you would like to analyze safely.',
+                style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5),
+              ),
+              const SizedBox(height: 16),
+              _DetectorChoiceTile(
+                icon: Icons.link_rounded,
+                title: 'URL Detection',
+                subtitle: 'Check HTTPS, spelling irregularities & subdomains.',
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _openDetector(const UrlDetectionScreen());
+                },
+              ),
+              const SizedBox(height: 10),
+              _DetectorChoiceTile(
+                icon: Icons.mark_email_read_outlined,
+                title: 'Email Phishing Detection',
+                subtitle: 'Spot fake senders, urgency & confidential requests.',
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _openDetector(const EmailDetectionScreen());
+                },
+              ),
+              const SizedBox(height: 10),
+              _DetectorChoiceTile(
+                icon: Icons.sms_outlined,
+                title: 'SMS Phishing Detection',
+                subtitle: 'Detect fake offers, impersonation & scam links.',
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _openDetector(const SmsDetectionScreen());
+                },
+              ),
+            ],
+          ),
         );
       },
-    ).then((_) => inputController.dispose());
+    );
   }
 
   void _openLegalAwarenessSheet() {
@@ -375,6 +316,36 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   PhishingDetectionShortcutCard(
                     onScanPressed: _openQuickScanSheet,
                   ),
+                  const SizedBox(height: 12),
+
+                  // Direct Quick-Access Row for URL / Email / SMS Scanners
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.link_rounded,
+                          label: 'URL Check',
+                          onTap: () => _openDetector(const UrlDetectionScreen()),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.email_outlined,
+                          label: 'Email Check',
+                          onTap: () => _openDetector(const EmailDetectionScreen()),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.sms_outlined,
+                          label: 'SMS Check',
+                          onTap: () => _openDetector(const SmsDetectionScreen()),
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
 
                   // Legal Awareness Card
@@ -489,6 +460,117 @@ class _BulletLine extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _QuickToolChip extends StatelessWidget {
+  const _QuickToolChip({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.surfaceWhite,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppTheme.borderLight),
+          ),
+          child: Column(
+            children: [
+              Icon(icon, color: AppTheme.primaryBlue, size: 22),
+              const SizedBox(height: 5),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: AppTheme.deepBlue,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetectorChoiceTile extends StatelessWidget {
+  const _DetectorChoiceTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.softBlue,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceWhite,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: AppTheme.primaryBlue, size: 22),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: AppTheme.deepBlue,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        color: AppTheme.textSecondary,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: AppTheme.primaryBlue),
+            ],
+          ),
+        ),
       ),
     );
   }
