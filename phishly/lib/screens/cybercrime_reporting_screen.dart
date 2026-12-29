@@ -109,10 +109,10 @@ class CybercrimeReportingScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Row(
+                  const Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Text(
+                      Text(
                         _helplineNumber,
                         style: TextStyle(
                           color: Colors.white,
@@ -121,8 +121,8 @@ class CybercrimeReportingScreen extends StatelessWidget {
                           letterSpacing: 1.5,
                         ),
                       ),
-                      const SizedBox(width: 14),
-                      const Expanded(
+                      SizedBox(width: 14),
+                      Expanded(
                         child: Text(
                           'Dial immediately to report online banking, UPI, or card fraud in India.',
                           style: TextStyle(

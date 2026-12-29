@@ -223,7 +223,7 @@ class PhishingAnalyzerService {
       ));
     } else if (hasDigitSubstitution) {
       score += 14;
-      warnings.add(WarningSign(
+      warnings.add(const WarningSign(
         title: 'Mixed letters and digits in domain name',
         description:
             'Digits inside words (like "0" for "o" or "1" for "l") are a common lookalike spoofing trick.',
