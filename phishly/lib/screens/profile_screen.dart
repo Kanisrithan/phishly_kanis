@@ -4,7 +4,10 @@ import '../services/dashboard_service.dart';
 import '../services/firebase_progress_service.dart';
 import '../themes/app_theme.dart';
 import 'activity_history_screen.dart';
+import 'admin_dashboard_screen.dart';
 import 'login_screen.dart';
+import 'notification_settings_screen.dart';
+import '../widgets/responsive_layout.dart';
 
 /// User profile screen showing name, email, profile picture avatar,
 /// completed lessons, quiz performance, cloud sync status, and account settings.
@@ -16,8 +19,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool _securityAlertsEnabled = true;
-
   void _syncToFirebase() {
     final user = AuthService.instance.currentUser;
     if (user == null) return;
@@ -67,7 +68,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       backgroundColor: AppTheme.backgroundLight,
       appBar: AppBar(title: const Text('My Profile')),
       body: SafeArea(
-        child: ListView(
+        child: ResponsiveContainer(
+          child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
             // Profile Header Card
@@ -216,17 +218,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   const Divider(height: 1, indent: 56),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.notifications_outlined,
+                  ListTile(
+                    leading: const Icon(Icons.notifications_outlined,
                         color: AppTheme.primaryBlue),
-                    title: const Text('Security Tip Alerts',
+                    title: const Text('Notification Settings',
                         style: TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: const Text('Daily phishing awareness reminders'),
-                    activeThumbColor: AppTheme.primaryBlue,
-                    value: _securityAlertsEnabled,
-                    onChanged: (val) =>
-                        setState(() => _securityAlertsEnabled = val),
+                    subtitle: const Text('Manage lesson, quiz & safety reminders'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const NotificationSettingsScreen(),
+                      ),
+                    ),
                   ),
+                  if (user?.isAdmin ?? false) ...[
+                    const Divider(height: 1, indent: 56),
+                    ListTile(
+                      leading: const Icon(Icons.admin_panel_settings_outlined,
+                          color: AppTheme.primaryBlue),
+                      title: const Text('Admin Dashboard',
+                          style: TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: const Text('Users, statistics & content management'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const AdminDashboardScreen(),
+                        ),
+                      ),
+                    ),
+                  ],
                   const Divider(height: 1, indent: 56),
                   ListTile(
                     leading: const Icon(Icons.cloud_sync_outlined,
@@ -261,6 +281,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

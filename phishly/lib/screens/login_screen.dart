@@ -242,12 +242,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       border: Border.all(color: AppTheme.lightBlueBorder),
                     ),
                     child: const Text(
-                      'Demo account: demo@phishly.app / Password123',
+                      'Demo user: demo@phishly.app / Password123\nAdmin: admin@phishly.app / Admin123!',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: AppTheme.deepBlue,
-                        fontSize: 12.5,
+                        fontSize: 12.2,
                         fontWeight: FontWeight.w600,
+                        height: 1.4,
                       ),
                     ),
                   ),

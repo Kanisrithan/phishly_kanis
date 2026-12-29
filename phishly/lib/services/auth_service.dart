@@ -21,6 +21,14 @@ class AuthService {
       email: 'demo@phishly.app',
       password: 'Password123',
       joinedAt: DateTime(2026, 1, 12),
+      role: UserRole.user,
+    ),
+    UserModel(
+      fullName: 'Phishly Admin',
+      email: 'admin@phishly.app',
+      password: 'Admin123!',
+      joinedAt: DateTime(2026, 1, 1),
+      role: UserRole.admin,
     ),
   ];
 
@@ -28,6 +36,8 @@ class AuthService {
 
   UserModel? get currentUser => _currentUser;
   bool get isLoggedIn => _currentUser != null;
+  bool get isAdmin => _currentUser?.isAdmin ?? false;
+  List<UserModel> get allUsers => List.unmodifiable(_users);
 
   static final RegExp _emailRegex = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
 

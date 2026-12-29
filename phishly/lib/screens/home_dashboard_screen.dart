@@ -3,6 +3,7 @@ import '../services/auth_service.dart';
 import '../services/dashboard_service.dart';
 import '../themes/app_theme.dart';
 import '../widgets/dashboard_cards.dart';
+import '../widgets/responsive_layout.dart';
 import 'activity_history_screen.dart';
 import 'cyber_quiz_screen.dart';
 import 'email_detection_screen.dart';
@@ -136,7 +137,9 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       body: SafeArea(
-        child: CustomScrollView(
+        child: ResponsiveContainer(
+          maxWidth: 820,
+          child: CustomScrollView(
           slivers: [
             // Top Header with Welcome Message & User Profile Icon
             SliverToBoxAdapter(
@@ -372,6 +375,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
 
             const SliverToBoxAdapter(child: SizedBox(height: 28)),
           ],
+        ),
         ),
       ),
     );
