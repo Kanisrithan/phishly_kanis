@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/detection_models.dart';
 import '../services/dashboard_service.dart';
 import '../services/phishing_analyzer_service.dart';
 import '../themes/app_theme.dart';
@@ -38,7 +39,10 @@ class _SmsDetectionScreenState extends State<SmsDetectionScreen> {
       sender: _senderController.text,
       message: _messageController.text,
     );
-    DashboardService.instance.incrementScans();
+    DashboardService.instance.incrementScans(
+      label: 'SMS Scan${_senderController.text.trim().isNotEmpty ? ': ${_senderController.text.trim()}' : ''}',
+      resultSummary: '${result.riskLevel.label} (${result.riskScore}/100)',
+    );
 
     if (!mounted) return;
     setState(() => _isAnalyzing = false);

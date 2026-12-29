@@ -37,7 +37,10 @@ class _UrlDetectionScreenState extends State<UrlDetectionScreen> {
 
     await Future<void>.delayed(const Duration(milliseconds: 900));
     final result = PhishingAnalyzerService.instance.analyzeUrl(_urlController.text);
-    DashboardService.instance.incrementScans();
+    DashboardService.instance.incrementScans(
+      label: 'URL Scan: ${_urlController.text.trim()}',
+      resultSummary: '${result.riskLevel.label} (${result.riskScore}/100)',
+    );
 
     if (!mounted) return;
     setState(() {

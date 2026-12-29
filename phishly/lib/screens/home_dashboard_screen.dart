@@ -3,10 +3,13 @@ import '../services/auth_service.dart';
 import '../services/dashboard_service.dart';
 import '../themes/app_theme.dart';
 import '../widgets/dashboard_cards.dart';
+import 'activity_history_screen.dart';
+import 'cyber_quiz_screen.dart';
 import 'email_detection_screen.dart';
 import 'legal_awareness_screen.dart';
-import 'login_screen.dart';
 import 'phishing_lessons_screen.dart';
+import 'phishing_simulation_screen.dart';
+import 'profile_screen.dart';
 import 'security_tips_screen.dart';
 import 'sms_detection_screen.dart';
 import 'url_detection_screen.dart';
@@ -115,69 +118,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     setState(() {});
   }
 
-  void _openProfileSheet() {
-    final user = AuthService.instance.currentUser;
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppTheme.surfaceWhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              radius: 30,
-              backgroundColor: AppTheme.primaryBlue,
-              child: Text(
-                user?.initials ?? 'U',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              user?.fullName ?? 'Phishly User',
-              style: const TextStyle(
-                color: AppTheme.deepBlue,
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              user?.email ?? 'guest@phishly.app',
-              style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13.5),
-            ),
-            const SizedBox(height: 20),
-            OutlinedButton.icon(
-              onPressed: () {
-                AuthService.instance.logout();
-                Navigator.of(sheetContext).pop();
-                Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
-                  (route) => false,
-                );
-              },
-              icon: const Icon(Icons.logout_rounded, color: AppTheme.dangerRed),
-              label: const Text(
-                'Logout',
-                style: TextStyle(color: AppTheme.dangerRed, fontWeight: FontWeight.w700),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFFECACA)),
-              ),
-            ),
-          ],
-        ),
-      ),
+  Future<void> _openProfileScreen() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
     );
+    if (!mounted) return;
+    setState(() {});
   }
 
   @override
@@ -223,7 +169,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                       ),
                     ),
                     InkWell(
-                      onTap: _openProfileSheet,
+                      onTap: _openProfileScreen,
                       borderRadius: BorderRadius.circular(999),
                       child: Container(
                         padding: const EdgeInsets.all(2.5),
@@ -301,6 +247,47 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                     onTap: _openLegalAwarenessScreen,
                   ),
                   const SizedBox(height: 24),
+
+                  // Interactive Practice Row (Quiz, Simulation, History)
+                  const Text(
+                    'Practice & History',
+                    style: TextStyle(
+                      color: AppTheme.deepBlue,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.quiz_rounded,
+                          label: '20-Q Quiz',
+                          onTap: () => _openDetector(const CyberQuizScreen()),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.psychology_outlined,
+                          label: 'Simulation',
+                          onTap: () =>
+                              _openDetector(const PhishingSimulationScreen()),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _QuickToolChip(
+                          icon: Icons.history_rounded,
+                          label: 'History',
+                          onTap: () =>
+                              _openDetector(const ActivityHistoryScreen()),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 22),
 
                   // Learning Section Header
                   Row(
