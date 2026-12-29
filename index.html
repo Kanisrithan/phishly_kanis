@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phishly — Beginner-friendly phishing detection and legal awareness platform to help you spot scams, learn your digital rights, and stay safe online." />
+  <title>Phishly — Phishing Detection &amp; Legal Awareness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       NAVIGATION BAR
+       ==================================================================== -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" data-route="home" aria-label="Phishly Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5.5v5.6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5.5L12 2z" />
+            <path d="M9 12l2.1 2.1L15.5 9.6" />
+          </svg>
+        </span>
+        <span>Phish<span class="brand-accent">ly</span></span>
+      </a>
+
+      <!-- Desktop Primary Links -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li><button type="button" class="nav-link active" data-route="home">Home</button></li>
+          <li><button type="button" class="nav-link" data-route="dashboard">Dashboard</button></li>
+          <li><button type="button" class="nav-link" data-route="detection">Phishing Detection</button></li>
+          <li><button type="button" class="nav-link" data-route="legal">Legal Awareness</button></li>
+          <li><button type="button" class="nav-link" data-route="learning">Learning</button></li>
+          <li><button type="button" class="nav-link" data-route="history">History</button></li>
+          <li><button type="button" class="nav-link" data-route="profile">Profile</button></li>
+          <li><button type="button" class="nav-link nav-logout hidden" id="navLogoutBtn">Logout</button></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Right Actions -->
+      <div class="nav-actions" id="navActions">
+        <button type="button" class="btn btn-secondary btn-sm" id="navSignInBtn" data-route="auth">Sign In</button>
+        <button type="button" class="btn btn-primary btn-sm" id="navGetStartedBtn" data-route="register">Get Started</button>
+        <button type="button" class="user-pill hidden" id="navUserPill" data-route="profile" aria-label="Open profile">
+          <span class="user-avatar-sm" id="navUserAvatar">U</span>
+          <span id="navUserName">User</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg id="menuIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="menuIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <ul class="mobile-nav-list">
+        <li><button type="button" class="nav-link active" data-route="home">Home</button></li>
+        <li><button type="button" class="nav-link" data-route="dashboard">Dashboard</button></li>
+        <li><button type="button" class="nav-link" data-route="detection">Phishing Detection</button></li>
+        <li><button type="button" class="nav-link" data-route="legal">Legal Awareness</button></li>
+        <li><button type="button" class="nav-link" data-route="learning">Learning</button></li>
+        <li><button type="button" class="nav-link" data-route="history">History</button></li>
+        <li><button type="button" class="nav-link" data-route="profile">Profile</button></li>
+      </ul>
+      <div class="mobile-nav-divider"></div>
+      <div id="mobileAuthGuest" style="display: grid; gap: 10px;">
+        <button type="button" class="btn btn-primary btn-block" data-route="register">Get Started — Create Account</button>
+        <button type="button" class="btn btn-secondary btn-block" data-route="auth">Sign In</button>
+      </div>
+      <div id="mobileAuthUser" class="hidden" style="display: grid; gap: 10px;">
+        <div style="font-size: 0.9rem; font-weight: 700; color: var(--blue-950); padding: 4px 2px;">
+          Signed in as <span id="mobileUserName">User</span>
+        </div>
+        <button type="button" class="btn btn-danger btn-block" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MAIN CONTENT
+       ==================================================================== -->
+  <main id="appMain">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section class="view active" id="view-home" aria-label="Home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5.5v5.6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5.5L12 2z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              Phishing Detection &amp; Legal Awareness Platform
+            </div>
+            <h1 class="hero-title">Stay One Step Ahead of Online Scams with Phishly</h1>
+            <p class="hero-subtitle">
+              Welcome to Phishly — your beginner-friendly companion to inspect suspicious links and messages, understand your legal rights against cyber fraud, and build lasting digital safety skills.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-white btn-lg" id="heroGetStartedBtn">
+                Get Started
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline-white btn-lg" data-route="detection">Try Live Detector</button>
+            </div>
+            <div class="hero-trust">
+              <span>&#10003; Instant URL &amp; message checks</span>
+              <span>&#10003; Plain-language legal guides</span>
+              <span>&#10003; 100% browser-based privacy</span>
+            </div>
+          </div>
+
+          <!-- Visual Preview Card -->
+          <div class="hero-visual" aria-label="Sample phishing detection preview">
+            <div class="hero-visual-header">
+              <span class="hero-visual-title">Phishly Smart Scan Preview</span>
+              <span class="badge badge-danger">High Risk</span>
+            </div>
+            <div class="mock-url">http://secure-login-verify-bank.account-update.xyz/signin</div>
+            <div class="mock-flag">
+              <span class="mock-flag-dot"></span>
+              <span><strong>Unencrypted HTTP:</strong> Connection does not protect entered credentials.</span>
+            </div>
+            <div class="mock-flag">
+              <span class="mock-flag-dot"></span>
+              <span><strong>Risky Domain Ending:</strong> <code>.xyz</code> is frequently abused for fake logins.</span>
+            </div>
+            <div class="mock-flag">
+              <span class="mock-flag-dot"></span>
+              <span><strong>Keyword Stacking:</strong> Multiple bank/login terms used to impersonate trust.</span>
+            </div>
+            <div class="mock-meter">
+              <div class="mock-meter-label">
+                <span>Phishing Risk Score</span>
+                <span style="color: var(--danger-text);">86 / 100</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill danger" style="width: 86%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Statistics Strip -->
+      <div class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">91%</div>
+              <div class="stat-label">Cyberattacks begin with a phishing message</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">3.4B</div>
+              <div class="stat-label">Phishing emails sent globally every day</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">60%</div>
+              <div class="stat-label">Risk drop after basic awareness training</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">&lt; 30m</div>
+              <div class="stat-label">Ideal window to report suspected fraud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phishing Awareness Introduction -->
+      <section class="home-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Why It Matters</span>
+            <h2 class="section-title">Understanding Phishing in Plain Language</h2>
+            <p class="section-desc">
+              Phishing is when scammers pretend to be a trusted bank, courier, employer, or friend to trick you into clicking a fake link, sharing a password, or sending money.
+            </p>
+          </div>
+          <div class="intro-grid">
+            <div class="card">
+              <span class="badge badge-blue" style="margin-bottom: 12px;">The Threat</span>
+              <h3 class="card-title">How Attackers Trick Everyday Users</h3>
+              <p class="card-text">
+                Modern phishing attacks arrive by email, SMS, phone calls, and QR codes. Instead of hacking complex systems, criminals exploit urgency, curiosity, and fear to make people act before checking carefully.
+              </p>
+              <ul class="check-list">
+                <li><span class="check-icon">!</span><span>Fake "account suspended" or "verify OTP now" alerts.</span></li>
+                <li><span class="check-icon">!</span><span>Lookalike web addresses that imitate real company names.</span></li>
+                <li><span class="check-icon">!</span><span>Unexpected prize claims, refund notices, or delivery fee links.</span></li>
+              </ul>
+            </div>
+            <div class="card intro-highlight">
+              <span class="badge badge-safe" style="margin-bottom: 12px;">How Phishly Helps</span>
+              <h3 class="card-title">Protection + Knowledge + Legal Clarity</h3>
+              <p class="card-text">
+                Phishly brings detection tools, beginner-friendly lessons, and legal awareness together in one calm, easy-to-use platform so you always know what to check and what to do next.
+              </p>
+              <ul class="check-list">
+                <li><span class="check-icon">&#10003;</span><span>Analyze suspicious URLs and messages before you click.</span></li>
+                <li><span class="check-icon">&#10003;</span><span>Learn how to preserve screenshots and report cyber fraud lawfully.</span></li>
+                <li><span class="check-icon">&#10003;</span><span>Track your learning progress, quiz scores, and scan history.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards -->
+      <section class="home-section alt-bg">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Platform Features</span>
+            <h2 class="section-title">Everything You Need to Stay Cyber-Safe</h2>
+            <p class="section-desc">
+              Designed for students, families, and professionals who want clear guidance without confusing security jargon.
+            </p>
+          </div>
+          <div class="features-grid">
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3 class="card-title">Phishing Detection Scanner</h3>
+              <p class="card-text">Paste any URL, email, or SMS to get an instant risk score with plain-language explanations of every red flag found.</p>
+              <button type="button" class="feature-link" data-route="detection">Open Detector &rarr;</button>
+            </article>
+
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="card-title">Legal Awareness Hub</h3>
+              <p class="card-text">Understand cybercrime protections, digital evidence preservation, privacy rights, and official reporting channels.</p>
+              <button type="button" class="feature-link" data-route="legal">Explore Legal Guides &rarr;</button>
+            </article>
+
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <h3 class="card-title">Interactive Learning &amp; Quiz</h3>
+              <p class="card-text">Complete short, beginner-friendly modules and test your instincts with real-world phishing scenarios.</p>
+              <button type="button" class="feature-link" data-route="learning">Start Learning &rarr;</button>
+            </article>
+
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <h3 class="card-title">Personal Awareness Dashboard</h3>
+              <p class="card-text">Monitor your awareness score, completed activities, saved module progress, and recent checks in one view.</p>
+              <button type="button" class="feature-link" data-route="dashboard">View Dashboard &rarr;</button>
+            </article>
+
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3 class="card-title">Searchable Scan History</h3>
+              <p class="card-text">Review past URL checks, message analyses, completed lessons, and quiz attempts anytime you need a reference.</p>
+              <button type="button" class="feature-link" data-route="history">Open History &rarr;</button>
+            </article>
+
+            <article class="card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h3 class="card-title">Private Local Accounts</h3>
+              <p class="card-text">Your account, saved progress, and activity log stay right in your browser using secure local storage.</p>
+              <button type="button" class="feature-link" data-route="register">Create Free Account &rarr;</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Call to Action -->
+      <section class="home-section">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to Build Smarter Online Safety Habits?</h2>
+              <p>Create your free Phishly profile in seconds to unlock your personal dashboard, save quiz progress, and keep a full history of your scans.</p>
+            </div>
+            <button type="button" class="btn btn-white btn-lg" data-route="register">Get Started Free</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: AUTH (LOGIN / REGISTER) ==================== -->
+    <section class="view" id="view-auth" aria-label="Authentication">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-side">
+            <div>
+              <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+                <span class="brand-logo" style="background: rgba(255,255,255,0.16); box-shadow: none;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L4 5.5v5.6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5.5L12 2z" />
+                    <path d="M9 12l2.1 2.1L15.5 9.6" />
+                  </svg>
+                </span>
+                <strong style="font-size: 1.3rem;">Phishly</strong>
+              </div>
+              <h2 id="authSideTitle">Welcome Back to Safe Browsing</h2>
+              <p id="authSideSubtitle">Sign in to check your phishing awareness score, review past scans, and continue learning your legal rights online.</p>
+              <ul class="auth-benefits">
+                <li><span class="dot">&#10003;</span><span>Instant URL &amp; SMS phishing checks</span></li>
+                <li><span class="dot">&#10003;</span><span>Saved learning modules &amp; quiz scores</span></li>
+                <li><span class="dot">&#10003;</span><span>Step-by-step cybercrime reporting guides</span></li>
+              </ul>
+            </div>
+            <p style="font-size: 0.82rem; color: rgba(219,234,254,0.82);">
+              Note: This frontend app stores demo account data locally in your browser via <code>localStorage</code>.
+            </p>
+          </div>
+
+          <div class="auth-form-pane">
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">Login</button>
+              <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">Create Account</button>
+            </div>
+
+            <div class="form-alert" id="authGlobalAlert" role="alert"></div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+                <div class="field-error" id="loginEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="loginPassword">Password</label>
+                <div class="input-password-wrap">
+                  <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+                  <button type="button" class="password-toggle" data-toggle-target="loginPassword" aria-label="Show password" title="Show or hide password">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="field-error" id="loginPasswordError"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Phishly</button>
+
+              <p class="auth-footer-note">
+                New to Phishly?
+                <button type="button" class="link-btn" id="switchToRegisterBtn">Create an account</button>
+              </p>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="hidden" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="regName">Full Name</label>
+                <input type="text" id="regName" class="form-control" placeholder="e.g., Priya Sharma" autocomplete="name" required />
+                <div class="field-error" id="regNameError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+                <div class="field-error" id="regEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regPassword">Password</label>
+                <div class="input-password-wrap">
+                  <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" autocomplete="new-password" required />
+                  <button type="button" class="password-toggle" data-toggle-target="regPassword" aria-label="Show password" title="Show or hide password">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="password-strength" aria-hidden="true">
+                  <span class="strength-bar" id="strBar1"></span>
+                  <span class="strength-bar" id="strBar2"></span>
+                  <span class="strength-bar" id="strBar3"></span>
+                </div>
+                <div class="form-hint" id="regPasswordHint">Use 6+ characters with letters and numbers for stronger security.</div>
+                <div class="field-error" id="regPasswordError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="regConfirmPassword">Confirm Password</label>
+                <div class="input-password-wrap">
+                  <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter your password" autocomplete="new-password" required />
+                  <button type="button" class="password-toggle" data-toggle-target="regConfirmPassword" aria-label="Show confirm password" title="Show or hide password">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="field-error" id="regConfirmPasswordError"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Create My Account</button>
+
+              <p class="auth-footer-note">
+                Already have an account?
+                <button type="button" class="link-btn" id="switchToLoginBtn">Sign in here</button>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DASHBOARD ==================== -->
+    <section class="view" id="view-dashboard" aria-label="Dashboard">
+      <div class="page-section">
+        <div class="container">
+          <div class="dashboard-welcome">
+            <div>
+              <h1 id="dashGreeting">Welcome to Your Phishly Dashboard</h1>
+              <p id="dashSubtext">Track your phishing awareness progress, recent safety checks, and quick access tools.</p>
+            </div>
+            <button type="button" class="btn btn-white" data-route="detection">Run New Scan</button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Total Activities Completed</div>
+                <div class="kpi-value" id="kpiTotalActivities">0</div>
+                <div class="kpi-meta" id="kpiActivitiesMeta">Scans, lessons &amp; quizzes</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Phishing Awareness Score</div>
+                <div class="kpi-value" id="kpiAwarenessScore">0%</div>
+                <div class="kpi-meta" id="kpiScoreLevel">Starter</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L4 5.5v5.6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5.5L12 2z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Threats / Links Scanned</div>
+                <div class="kpi-value" id="kpiScansCount">0</div>
+                <div class="kpi-meta" id="kpiHighRiskCount">0 high-risk caught</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Modules Completed</div>
+                <div class="kpi-value" id="kpiModulesCount">0/4</div>
+                <div class="kpi-meta" id="kpiQuizMeta">Quiz not taken yet</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Access Buttons -->
+          <div style="margin-bottom: 24px;">
+            <h2 class="card-title" style="margin-bottom: 12px;">Quick Access</h2>
+            <div class="quick-access-grid">
+              <button type="button" class="quick-btn" data-route="detection">
+                <div class="feature-icon" style="margin-bottom: 2px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <span class="quick-btn-title">Phishing Detection</span>
+                <span class="quick-btn-desc">Check suspicious URLs, emails, and SMS messages instantly.</span>
+              </button>
+
+              <button type="button" class="quick-btn" data-route="legal">
+                <div class="feature-icon" style="margin-bottom: 2px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
+                  </svg>
+                </div>
+                <span class="quick-btn-title">Legal Awareness</span>
+                <span class="quick-btn-desc">Know your cyber rights, evidence rules, and reporting steps.</span>
+              </button>
+
+              <button type="button" class="quick-btn" data-route="learning">
+                <div class="feature-icon" style="margin-bottom: 2px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </div>
+                <span class="quick-btn-title">Learning Resources</span>
+                <span class="quick-btn-desc">Read bite-sized lessons and take the awareness quiz.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Awareness Score & Saved Progress + Recent Activities -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
+                <h2 class="card-title" style="margin: 0;">Recent Activities</h2>
+                <button type="button" class="link-btn" data-route="history">View all &rarr;</button>
+              </div>
+              <ul class="activity-list" id="dashboardRecentList"></ul>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Awareness Score &amp; Saved Progress</h2>
+              <div class="score-panel" style="margin-top: 14px;">
+                <div class="score-ring" aria-label="Phishing awareness score ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="score-ring-track" cx="60" cy="60" r="50"></circle>
+                    <circle class="score-ring-fill" id="scoreRingFill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                  </svg>
+                  <div class="score-ring-center">
+                    <span class="score-ring-value" id="scoreRingValue">0%</span>
+                    <span class="score-ring-caption">SCORE</span>
+                  </div>
+                </div>
+                <div style="flex: 1; min-width: 170px;">
+                  <strong style="color: var(--blue-950); font-size: 1rem;" id="scoreStatusTitle">Getting Started</strong>
+                  <p class="card-text" style="margin-top: 4px;" id="scoreStatusDesc">
+                    Complete scans, lessons, and the awareness quiz to grow your score.
+                  </p>
+                </div>
+              </div>
+
+              <div class="progress-list">
+                <div>
+                  <div class="progress-item-head">
+                    <span>Learning Modules</span>
+                    <span id="progModulesLabel">0%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" id="progModulesBar" style="width: 0%;"></div></div>
+                </div>
+                <div>
+                  <div class="progress-item-head">
+                    <span>Legal Awareness Guides</span>
+                    <span id="progLegalLabel">0%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill safe" id="progLegalBar" style="width: 0%;"></div></div>
+                </div>
+                <div>
+                  <div class="progress-item-head">
+                    <span>Best Quiz Score</span>
+                    <span id="progQuizLabel">0%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill warn" id="progQuizBar" style="width: 0%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PHISHING DETECTION ==================== -->
+    <section class="view" id="view-detection" aria-label="Phishing Detection">
+      <div class="page-section">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Phishing Detection Scanner</h1>
+              <p class="page-subtitle">Inspect suspicious links, emails, or SMS messages to spot red flags before you click or respond.</p>
+            </div>
+          </div>
+
+          <div class="detector-grid">
+            <div class="card">
+              <div class="mode-tabs" role="tablist">
+                <button type="button" class="mode-tab active" id="modeUrlBtn" role="tab" aria-selected="true">URL Scanner</button>
+                <button type="button" class="mode-tab" id="modeMsgBtn" role="tab" aria-selected="false">Message / Email</button>
+              </div>
+
+              <form id="detectorForm" novalidate>
+                <div class="form-group" id="urlInputGroup">
+                  <label class="form-label" for="scanUrlInput">Website URL to Check</label>
+                  <input type="text" id="scanUrlInput" class="form-control" placeholder="e.g., https://example.com/login" />
+                </div>
+
+                <div class="form-group hidden" id="msgInputGroup">
+                  <label class="form-label" for="scanMsgInput">Email or SMS Text to Check</label>
+                  <textarea id="scanMsgInput" class="form-control" placeholder="Paste the suspicious email or text message here..."></textarea>
+                </div>
+
+                <div class="field-error" id="detectorError" style="margin-bottom: 12px;"></div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <button type="submit" class="btn btn-primary">Analyze Now</button>
+                  <button type="button" class="btn btn-secondary" id="detectorClearBtn">Clear</button>
+                </div>
+              </form>
+
+              <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--slate-200);">
+                <div style="font-size: 0.84rem; font-weight: 700; color: var(--slate-600);">Try a quick example:</div>
+                <div class="sample-chips">
+                  <button type="button" class="chip" id="samplePhishingUrl">Phishing URL</button>
+                  <button type="button" class="chip" id="sampleSafeUrl">Safe URL</button>
+                  <button type="button" class="chip" id="samplePhishingMsg">Phishing SMS</button>
+                  <button type="button" class="chip" id="sampleSafeMsg">Safe Email</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="detectorResultCard">
+              <h2 class="card-title">Analysis Result</h2>
+              <div id="detectorResultBody">
+                <div class="empty-state">
+                  <p>Enter a URL or message on the left and select <strong>Analyze Now</strong> to inspect it for phishing signals.</p>
+                  <span class="badge badge-blue">Private &amp; Instant Analysis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: LEGAL AWARENESS ==================== -->
+    <section class="view" id="view-legal" aria-label="Legal Awareness">
+      <div class="page-section">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Legal Awareness Hub</h1>
+              <p class="page-subtitle">Practical, beginner-friendly guidance on cybercrime laws, digital rights, evidence preservation, and reporting phishing safely.</p>
+            </div>
+          </div>
+
+          <div class="legal-grid" id="legalCardsContainer"></div>
+
+          <div style="margin-top: 12px;">
+            <h2 class="card-title" style="margin-bottom: 14px;">Frequently Asked Legal Questions</h2>
+            <div id="legalFaqContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: LEARNING ==================== -->
+    <section class="view" id="view-learning" aria-label="Learning Resources">
+      <div class="page-section">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Learning Resources</h1>
+              <p class="page-subtitle">Short interactive guides designed to help beginners recognize scams and build confident digital safety habits.</p>
+            </div>
+          </div>
+
+          <div class="modules-grid" id="learningModulesContainer"></div>
+
+          <!-- Interactive Quiz Card -->
+          <div class="card" id="quizSection">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+              <div>
+                <h2 class="card-title" style="margin: 0;">Phishing Awareness Quick Quiz</h2>
+                <p class="card-text">Test your knowledge across 5 practical scenarios.</p>
+              </div>
+              <span class="badge badge-blue" id="quizProgressBadge">Question 1 of 5</span>
+            </div>
+            <div id="quizContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: HISTORY ==================== -->
+    <section class="view" id="view-history" aria-label="Activity History">
+      <div class="page-section">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Activity History</h1>
+              <p class="page-subtitle">Browse, search, and manage your past phishing scans, completed lessons, legal guides, and quiz scores.</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="clearHistoryBtn">Clear History</button>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="historySearch" class="form-control" placeholder="Search activities..." aria-label="Search history" />
+                <select id="historyFilter" class="form-control" aria-label="Filter by activity type" style="max-width: 200px;">
+                  <option value="all">All Activities</option>
+                  <option value="scan">Phishing Scans</option>
+                  <option value="learning">Learning Modules</option>
+                  <option value="legal">Legal Guides</option>
+                  <option value="quiz">Quizzes</option>
+                </select>
+              </div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--slate-500);" id="historyCountLabel">0 items</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Activity</th>
+                    <th>Result / Status</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+            <div id="historyEmptyState" class="empty-state hidden">
+              <p>No matching activities found yet. Try running a phishing scan or completing a learning module.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-route="detection">Run a Scan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: PROFILE ==================== -->
+    <section class="view" id="view-profile" aria-label="User Profile">
+      <div class="page-section">
+        <div class="container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Profile &amp; Settings</h1>
+              <p class="page-subtitle">Manage your Phishly account details, password, and saved progress.</p>
+            </div>
+          </div>
+
+          <div id="profileGuestNotice" class="card empty-state hidden">
+            <h2 class="card-title">You are browsing as a Guest</h2>
+            <p>Sign in or create a free Phishly account to personalize your profile and save your activity history.</p>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" data-route="register">Create Account</button>
+              <button type="button" class="btn btn-secondary" data-route="auth">Sign In</button>
+            </div>
+          </div>
+
+          <div class="profile-grid" id="profileContentGrid">
+            <div class="card" style="text-align: center;">
+              <div class="profile-avatar-lg" id="profileAvatarLg">U</div>
+              <h2 class="card-title" id="profileDisplayName" style="margin-bottom: 4px;">User Name</h2>
+              <p class="card-text" id="profileDisplayEmail">user@example.com</p>
+              <div style="margin: 16px 0;">
+                <span class="badge badge-blue" id="profileScoreBadge">Awareness Score: 0%</span>
+              </div>
+              <p class="card-text" style="font-size: 0.84rem;" id="profileJoinedDate">Member since today</p>
+              <div style="margin-top: 20px; display: grid; gap: 10px;">
+                <button type="button" class="btn btn-danger btn-block" id="profileLogoutBtn">Logout</button>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: 20px;">
+              <div class="card">
+                <h2 class="card-title">Update Account Details</h2>
+                <div class="form-alert" id="profileAlert" role="alert"></div>
+                <form id="profileUpdateForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="profileNameInput">Full Name</label>
+                    <input type="text" id="profileNameInput" class="form-control" required />
+                    <div class="field-error" id="profileNameError"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profileEmailInput">Email Address</label>
+                    <input type="email" id="profileEmailInput" class="form-control" readonly style="background: var(--slate-100); color: var(--slate-600);" />
+                    <div class="form-hint">Email is used as your unique login identifier.</div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profileBioInput">Safety Goal / Role (optional)</label>
+                    <input type="text" id="profileBioInput" class="form-control" placeholder="e.g., Student learning online safety" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Change Password</h2>
+                <div class="form-alert" id="passwordAlert" role="alert"></div>
+                <form id="changePasswordForm" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="currentPassInput">Current Password</label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="currentPassInput" class="form-control" required />
+                      <button type="button" class="password-toggle" data-toggle-target="currentPassInput" aria-label="Show current password">
+                        <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newPassInput">New Password</label>
+                    <div class="input-password-wrap">
+                      <input type="password" id="newPassInput" class="form-control" placeholder="At least 6 characters" required />
+                      <button type="button" class="password-toggle" data-toggle-target="newPassInput" aria-label="Show new password">
+                        <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-secondary">Update Password</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color: var(--white); margin-bottom: 10px;">
+            <span class="brand-logo" style="width: 34px; height: 34px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5.5v5.6c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5.5L12 2z" />
+                <path d="M9 12l2.1 2.1L15.5 9.6" />
+              </svg>
+            </span>
+            <span>Phishly</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: rgba(219,234,254,0.85); max-width: 340px;">
+            A modern phishing detection and legal awareness platform helping everyday users stay informed, protected, and confident online.
+          </p>
+        </div>
+        <div>
+          <strong style="color: var(--white); font-size: 0.92rem;">Platform</strong>
+          <ul class="footer-links">
+            <li><a href="#home" data-route="home">Home</a></li>
+            <li><a href="#dashboard" data-route="dashboard">Dashboard</a></li>
+            <li><a href="#detection" data-route="detection">Phishing Detection</a></li>
+            <li><a href="#legal" data-route="legal">Legal Awareness</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: var(--white); font-size: 0.92rem;">Resources</strong>
+          <ul class="footer-links">
+            <li><a href="#learning" data-route="learning">Learning Modules</a></li>
+            <li><a href="#history" data-route="history">Activity History</a></li>
+            <li><a href="#profile" data-route="profile">Profile Settings</a></li>
+            <li><a href="#auth" data-route="auth">Sign In / Register</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Phishly. Educational phishing detection &amp; legal awareness platform.</span>
+        <span>Built with blue &amp; white clarity for everyone.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+    <div class="modal-card">
+      <h2 class="card-title" id="logoutModalTitle">Sign out of Phishly?</h2>
+      <p class="card-text">Your saved progress, scan history, and completed modules will remain safely stored on this device for when you return.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelLogoutBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/detector.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
