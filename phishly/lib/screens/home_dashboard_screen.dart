@@ -4,7 +4,10 @@ import '../services/dashboard_service.dart';
 import '../themes/app_theme.dart';
 import '../widgets/dashboard_cards.dart';
 import 'email_detection_screen.dart';
+import 'legal_awareness_screen.dart';
 import 'login_screen.dart';
+import 'phishing_lessons_screen.dart';
+import 'security_tips_screen.dart';
 import 'sms_detection_screen.dart';
 import 'url_detection_screen.dart';
 
@@ -104,69 +107,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     );
   }
 
-  void _openLegalAwarenessSheet() {
-    _dashboardService.markLegalGuideRead();
-    setState(() {});
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppTheme.surfaceWhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppTheme.borderLight,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Row(
-              children: [
-                Icon(Icons.gavel_rounded, color: AppTheme.primaryBlue),
-                SizedBox(width: 10),
-                Text(
-                  'Legal Awareness Essentials',
-                  style: TextStyle(
-                    color: AppTheme.deepBlue,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            const _BulletLine(
-              text: 'Preserve screenshots showing sender address, full URL, and timestamp.',
-            ),
-            const _BulletLine(
-              text: 'Report financial phishing immediately through your bank’s official helpline.',
-            ),
-            const _BulletLine(
-              text: 'File an incident report with your national cybercrime portal even if no money was lost.',
-            ),
-            const _BulletLine(
-              text: 'Victims of online impersonation are protected under cybercrime and consumer laws.',
-            ),
-            const SizedBox(height: 18),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Got It'),
-            ),
-          ],
-        ),
-      ),
+  Future<void> _openLegalAwarenessScreen() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const LegalAwarenessScreen()),
     );
+    if (!mounted) return;
+    setState(() {});
   }
 
   void _openProfileSheet() {
@@ -352,7 +298,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   LegalAwarenessCard(
                     guidesRead: overview.legalGuidesRead,
                     totalGuides: overview.totalLegalGuides,
-                    onTap: _openLegalAwarenessSheet,
+                    onTap: _openLegalAwarenessScreen,
                   ),
                   const SizedBox(height: 24),
 
@@ -368,13 +314,13 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                      Text(
-                        '${overview.completedModules}/${overview.totalModules} Done',
-                        style: const TextStyle(
-                          color: AppTheme.primaryBlue,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const PhishingLessonsScreen(),
+                          ),
                         ),
+                        child: const Text('Open Lessons'),
                       ),
                     ],
                   ),
@@ -397,13 +343,26 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   const SizedBox(height: 16),
 
                   // Security Tips Header
-                  const Text(
-                    'Security Tips',
-                    style: TextStyle(
-                      color: AppTheme.deepBlue,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Security Tips',
+                        style: TextStyle(
+                          color: AppTheme.deepBlue,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const SecurityTipsScreen(),
+                          ),
+                        ),
+                        child: const Text('View All'),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                 ]),
@@ -427,39 +386,6 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             const SliverToBoxAdapter(child: SizedBox(height: 28)),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _BulletLine extends StatelessWidget {
-  const _BulletLine({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 2),
-            child: Icon(Icons.check_circle_rounded, size: 18, color: AppTheme.primaryBlue),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(
-                color: AppTheme.textPrimary,
-                fontSize: 13.5,
-                height: 1.4,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
